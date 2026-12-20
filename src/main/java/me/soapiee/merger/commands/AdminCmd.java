@@ -1,6 +1,7 @@
 package me.soapiee.merger.commands;
 
 import me.soapiee.merger.Merger;
+import me.soapiee.merger.commands.adminCmds.EnergySub;
 import me.soapiee.merger.commands.adminCmds.ReloadSub;
 import me.soapiee.merger.utils.MessageManager;
 import me.soapiee.merger.utils.Message;
@@ -32,6 +33,7 @@ public class AdminCmd implements CommandExecutor, TabCompleter {
         messageManager = main.getMessageManager();
 
         register(new ReloadSub(main));
+        register(new EnergySub(main));
     }
 
     private void register(SubCmd cmd) {
@@ -81,8 +83,7 @@ public class AdminCmd implements CommandExecutor, TabCompleter {
 
         switch (args.length) {
             case 1:
-                results.addAll(Arrays.asList("list", "enable", "disable", "setlevel", "addlevel", "removelevel",
-                        "setprogress", "addprogress", "removeprogress", "reset"));
+                results.addAll(Arrays.asList("energy"));
 
                 if (sender instanceof Player && sender.hasPermission("merger.admin")) {
                     results.add("reload");

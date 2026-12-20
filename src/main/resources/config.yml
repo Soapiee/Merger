@@ -19,29 +19,13 @@ settings:
   language: lang_en
 
   energy_regen: 1 # in seconds
-  starter_producer: paint_brush
+  starter_producer: flower_garden # Either name a system file ("system1", or the producer name inside the system file ("flower_garden")
   producer_overheat_cooldown: 60
   max_coins: 1000
   coins_hook_name: essentialsX
   max_upgrades_per_page: 10
   max_orders_per_page: 5
   max_orders_per_player: 10
-
-item_paths:
-  '1':
-    - "rose"
-    - "tulip"
-    - "allium"
-    - "lilac"
-    - "torchflower"
-  '2':
-    - "seeds"
-    - "pumpkin_seeds"
-    - "pumpkin"
-    - "carvedpumpkin"
-  '3':
-    - "red_dye"
-    - "red_wool"
 
 gui:
   # When using the /merge command (The GUI)
