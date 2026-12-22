@@ -1,7 +1,9 @@
-package me.soapiee.merger.logic.items;
+package me.soapiee.merger.items.producing;
 
 import lombok.Getter;
 import me.soapiee.merger.gui.core.Icon;
+import me.soapiee.merger.items.Item;
+import me.soapiee.merger.items.mergeable.MergableItem;
 import me.soapiee.merger.utils.ProbabilityCollection;
 
 import java.util.Map;

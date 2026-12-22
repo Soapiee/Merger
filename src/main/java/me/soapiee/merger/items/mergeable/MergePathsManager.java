@@ -1,7 +1,7 @@
-package me.soapiee.merger.logic;
+package me.soapiee.merger.items.mergeable;
 
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.logic.items.MergableItem;
+import me.soapiee.merger.items.ItemsManager;
 import me.soapiee.merger.managers.ConfigManager;
 import me.soapiee.merger.utils.MessageManager;
 import me.soapiee.merger.utils.CustomLogger;

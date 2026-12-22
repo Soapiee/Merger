@@ -1,8 +1,8 @@
-package me.soapiee.merger.logic.items;
+package me.soapiee.merger.items.mergeable;
 
 import lombok.Setter;
 import me.soapiee.merger.gui.core.Icon;
-import me.soapiee.merger.logic.MergePath;
+import me.soapiee.merger.items.Item;
 
 public class MergableItem extends Item {
 

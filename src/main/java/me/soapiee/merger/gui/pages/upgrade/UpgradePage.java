@@ -12,7 +12,7 @@ import me.soapiee.merger.gui.core.GUIManager;
 import me.soapiee.merger.gui.core.Icon;
 import me.soapiee.merger.gui.core.MultiPageHandler;
 import me.soapiee.merger.handlers.ClickActionHandler;
-import me.soapiee.merger.logic.items.Producer;
+import me.soapiee.merger.items.producing.Producer;
 import me.soapiee.merger.utils.Keys;
 import me.soapiee.merger.utils.Utils;
 import org.bukkit.Bukkit;

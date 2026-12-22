@@ -3,9 +3,9 @@ package me.soapiee.merger.data;
 import me.soapiee.merger.Merger;
 import me.soapiee.merger.gui.buttons.ItemButton;
 import me.soapiee.merger.gui.buttons.ProducerButton;
-import me.soapiee.merger.logic.ItemsManager;
-import me.soapiee.merger.logic.items.Item;
-import me.soapiee.merger.logic.items.Producer;
+import me.soapiee.merger.items.ItemsManager;
+import me.soapiee.merger.items.Item;
+import me.soapiee.merger.items.producing.Producer;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -67,7 +67,7 @@ public interface PlayerStorageHandler {
     private Item getItem(ItemsManager itemsManager, String rawID) {
         Item item = null;
         if (itemsManager.isMergableItem(rawID)) item = itemsManager.getMergableItem(rawID);
-        if (itemsManager.isStaticItem(rawID)) item = itemsManager.getStaticItem(rawID);
+        if (itemsManager.isConsumableItem(rawID)) item = itemsManager.getConsumableItem(rawID);
 
         return item;
     }

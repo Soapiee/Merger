@@ -1,7 +1,4 @@
-package me.soapiee.merger.logic;
-
-import me.soapiee.merger.logic.items.MergableItem;
-import me.soapiee.merger.utils.Utils;
+package me.soapiee.merger.items.mergeable;
 
 import java.util.ArrayList;
 

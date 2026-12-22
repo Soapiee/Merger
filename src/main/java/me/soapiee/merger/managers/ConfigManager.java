@@ -3,7 +3,7 @@ package me.soapiee.merger.managers;
 import lombok.Getter;
 import lombok.Setter;
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.logic.MergePathsManager;
+import me.soapiee.merger.items.mergeable.MergePathsManager;
 import me.soapiee.merger.utils.ConfigPath;
 import me.soapiee.merger.utils.FileLoader;
 import org.bukkit.Bukkit;

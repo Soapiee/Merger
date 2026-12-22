@@ -1,4 +1,4 @@
-package me.soapiee.merger.logic;
+package me.soapiee.merger.items.producing;
 
 import me.soapiee.merger.Merger;
 import me.soapiee.merger.gui.buttons.ProducerButton;

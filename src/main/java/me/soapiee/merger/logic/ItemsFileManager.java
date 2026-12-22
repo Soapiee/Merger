@@ -3,8 +3,10 @@ package me.soapiee.merger.logic;
 import me.soapiee.merger.Merger;
 import me.soapiee.merger.gui.core.Icon;
 import me.soapiee.merger.factories.IconFactory;
-import me.soapiee.merger.logic.items.MergableItem;
-import me.soapiee.merger.logic.items.StaticItem;
+import me.soapiee.merger.items.ItemsManager;
+import me.soapiee.merger.items.mergeable.MergableItem;
+import me.soapiee.merger.items.consume.ConsumableItem;
+import me.soapiee.merger.items.mergeable.MergePathsManager;
 import me.soapiee.merger.utils.*;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -63,8 +65,8 @@ public class ItemsFileManager implements FileLoader {
                 if (itemsManager.isMergableItem(itemID)) continue;
                 itemsManager.registerMergableItem(new MergableItem(itemID, icon));
             } else {
-                if (itemsManager.isStaticItem(itemID)) continue;
-                itemsManager.registerStaticItem(new StaticItem(itemID, icon));
+                if (itemsManager.isConsumableItem(itemID)) continue;
+                itemsManager.registerConsumableItem(new ConsumableItem(itemID, icon));
             }
         }
 

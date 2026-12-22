@@ -2,7 +2,7 @@ package me.soapiee.merger.events;
 
 import lombok.Getter;
 import me.soapiee.merger.data.PlayerData;
-import me.soapiee.merger.logic.items.MergableItem;
+import me.soapiee.merger.items.mergeable.MergableItem;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;

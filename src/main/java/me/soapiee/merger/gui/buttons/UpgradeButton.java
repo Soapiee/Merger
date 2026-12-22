@@ -5,7 +5,7 @@ import lombok.Setter;
 import me.soapiee.merger.Merger;
 import me.soapiee.merger.data.PlayerData;
 import me.soapiee.merger.gui.pages.upgrade.UpgradePage;
-import me.soapiee.merger.logic.items.Producer;
+import me.soapiee.merger.items.producing.Producer;
 import me.soapiee.merger.utils.Keys;
 import me.soapiee.merger.utils.Utils;
 import org.bukkit.event.inventory.ClickType;

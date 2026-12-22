@@ -5,7 +5,7 @@ import me.soapiee.merger.Merger;
 import me.soapiee.merger.factories.IconFactory;
 import me.soapiee.merger.gui.core.Icon;
 import me.soapiee.merger.gui.pages.PageSettings;
-import me.soapiee.merger.logic.ItemsManager;
+import me.soapiee.merger.items.ItemsManager;
 import me.soapiee.merger.utils.ConfigPath;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;

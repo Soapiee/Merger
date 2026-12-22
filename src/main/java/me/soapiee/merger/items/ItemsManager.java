@@ -1,9 +1,9 @@
-package me.soapiee.merger.logic;
+package me.soapiee.merger.items;
 
 import lombok.Getter;
-import me.soapiee.merger.logic.items.MergableItem;
-import me.soapiee.merger.logic.items.Producer;
-import me.soapiee.merger.logic.items.StaticItem;
+import me.soapiee.merger.items.mergeable.MergableItem;
+import me.soapiee.merger.items.producing.Producer;
+import me.soapiee.merger.items.consume.ConsumableItem;
 import me.soapiee.merger.utils.Utils;
 
 import java.util.HashSet;
@@ -12,7 +12,7 @@ public class ItemsManager {
 
     @Getter private final HashSet<Producer> producers = new HashSet<>();
     private final HashSet<MergableItem> mergableItems = new HashSet<>();
-    private final HashSet<StaticItem> staticItems = new HashSet<>();
+    private final HashSet<ConsumableItem> consumableItems = new HashSet<>();
     @Getter private Producer starterProducer;
 
     public ItemsManager() {
@@ -52,8 +52,8 @@ public class ItemsManager {
         return null;
     }
 
-    public boolean isStaticItem(String rawIdentifier) {
-        for (StaticItem item : staticItems) {
+    public boolean isConsumableItem(String rawIdentifier) {
+        for (ConsumableItem item : consumableItems) {
             if (item.getIdentifier().equalsIgnoreCase(rawIdentifier)) {
                 return true;
             }
@@ -62,8 +62,8 @@ public class ItemsManager {
         return false;
     }
 
-    public StaticItem getStaticItem(String identifier) {
-        for (StaticItem item : staticItems) {
+    public ConsumableItem getConsumableItem(String identifier) {
+        for (ConsumableItem item : consumableItems) {
             if (item.getIdentifier().equalsIgnoreCase(identifier)) {
                 return item;
             }
@@ -91,8 +91,8 @@ public class ItemsManager {
 
     }
 
-    public void registerStaticItem(StaticItem staticItem) {
-        staticItems.add(staticItem);
+    public void registerConsumableItem(ConsumableItem consumableItem) {
+        consumableItems.add(consumableItem);
     }
 
     public void setStarterProducer(String string) {

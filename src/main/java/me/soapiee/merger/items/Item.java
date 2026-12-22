@@ -1,4 +1,4 @@
-package me.soapiee.merger.logic.items;
+package me.soapiee.merger.items;
 
 import lombok.Getter;
 import me.soapiee.merger.gui.core.Icon;

@@ -4,19 +4,20 @@ import lombok.Getter;
 import me.soapiee.merger.commands.AdminCmd;
 import me.soapiee.merger.commands.PlayerCmd;
 import me.soapiee.merger.data.DataManager;
+import me.soapiee.merger.factories.IconFactory;
 import me.soapiee.merger.factories.OrderFactory;
 import me.soapiee.merger.factories.ProducerFactory;
 import me.soapiee.merger.gui.core.GUIManager;
 import me.soapiee.merger.gui.core.GUISettingsManager;
-import me.soapiee.merger.factories.IconFactory;
 import me.soapiee.merger.hooks.PlaceHolderAPIHook;
+import me.soapiee.merger.items.ItemsManager;
+import me.soapiee.merger.items.mergeable.MergeItemFactory;
+import me.soapiee.merger.items.mergeable.MergePathsManager;
 import me.soapiee.merger.listeners.ConnectListener;
 import me.soapiee.merger.listeners.GUIListener;
 import me.soapiee.merger.logic.ItemsFileManager;
-import me.soapiee.merger.logic.ItemsManager;
-import me.soapiee.merger.logic.MergePathsManager;
 import me.soapiee.merger.logic.ProducersFileManager;
-import me.soapiee.merger.managers.*;
+import me.soapiee.merger.managers.ConfigManager;
 import me.soapiee.merger.utils.*;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -30,9 +31,13 @@ public final class Merger extends JavaPlugin {
     @Getter private PlayerCache playerCache;
     @Getter private CustomLogger customLogger;
     @Getter private ConfigManager configManager;
+
     @Getter private IconFactory iconFactory;
     @Getter private OrderFactory orderFactory;
+    @Getter private MergeItemFactory mergeItemFactory;
+//    @Getter private ConsumableItemFactory consumableItemFactory;
     @Getter private ProducerFactory producerFactory;
+
     @Getter private GUISettingsManager guiSettingsManager;
     @Getter private GUIManager guiManager;
     @Getter private ItemsManager itemsManager;
