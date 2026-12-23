@@ -100,4 +100,4 @@ merge_items:
     glowing: true
     lore:
       - ""
-standard_Items: [] # These are items that do not merge, but can do other actions
+consumable_items: [] # These are items that do not merge, but can do other actions

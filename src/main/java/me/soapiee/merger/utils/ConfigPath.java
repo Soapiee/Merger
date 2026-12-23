@@ -38,19 +38,21 @@ public enum ConfigPath {
 
     // Systems File
     PRODUCER("producer", "producer"),
-    PRODUCER_NAME("producer.name", "producer.name"),
+    PRODUCER_NAME("producer.name", null),
     PRODUCER_OVERHEAT_COUNT("producer.settings.overheat_count", "20"),
     PRODUCER_OVERHEAT_COOLDOWN("producer.settings.overheat_cooldown", "60"),
     PRODUCER_MAX("producer.settings.max_uses", "-1"),
     PRODUCER_UPGRADE_COST("producer.settings.upgrade_cost", "100"),
     PRODUCER_ICON("producer.icon", null),
     PRODUCER_UPGRADE_ICON("producer.upgrade_icon", null),
+    PRODUCER_ITEMS("producers.produces", null),
 
-    MERGE_PATHS("item_pathways", "item_pathways"),
-    MERGE_ITEMS_LIST("merge_items", "merge_items"),
+    MERGE_PATHS_LIST("item_pathways", "item_pathways"),
+    MERGE_PATH("item_pathways.{id}", null),
+    MERGE_ITEMS_LIST("merge_items", null),
     MERGE_ITEM("merge_items.{item}", null),
-    STANDARD_ITEMS_LIST("standard_items", "standard_items"),
-    STANDARD_ITEM("standard_items.{item}", null),
+    CONSUMABLE_ITEMS_LIST("consumable_items", null),
+    CONSUMABLE_ITEM("consumable_items.{item}", null),
 
     // Player data
     ENERGY("Energy", 0),

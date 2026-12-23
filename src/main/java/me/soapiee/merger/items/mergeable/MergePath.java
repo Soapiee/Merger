@@ -1,50 +1,103 @@
 package me.soapiee.merger.items.mergeable;
 
+import me.soapiee.merger.items.Item;
+
 import java.util.ArrayList;
 
 public class MergePath {
 
-    private final ArrayList<MergableItem> path;
+    private final ArrayList<Item> path;
 
-    public MergePath(ArrayList<MergableItem> path) {
+    public MergePath(ArrayList<Item> path) {
         this.path = path;
 
-        for (MergableItem item : path) {
-            item.setPath(this);
+        for (Item item : path) {
+            if (item instanceof MergeableItem) ((MergeableItem) item).setPath(this);
         }
     }
 
-    public MergableItem next(MergableItem current) {
+    public Item next(Item current) {
+        if (!(current instanceof MergeableItem)) return null;
+
         int index = path.indexOf(current);
-        MergableItem item;
+        Item item;
 
         try {
             item = path.get(index + 1);
-        } catch (IndexOutOfBoundsException ex){
+        } catch (IndexOutOfBoundsException ex) {
             item = null;
         }
 
         return item;
     }
 
-    public MergableItem previous(MergableItem current) {
+    public MergeableItem previous(Item current) {
+
         int index = path.indexOf(current);
-        MergableItem item;
+        Item item;
 
         try {
             item = path.get(index - 1);
-        } catch (IndexOutOfBoundsException ex){
+        } catch (IndexOutOfBoundsException ex) {
             item = null;
         }
 
-        return item;
+        return (MergeableItem) item;
     }
 
-    public boolean isFirst(MergableItem current) {
+    public boolean isFirst(Item current) {
         return path.indexOf(current) == 0;
     }
 
-    public boolean isLast(MergableItem current) {
+    public boolean isLast(Item current) {
         return path.indexOf(current) == path.size() - 1;
     }
+
+    public ArrayList<Item> getAllItems() {
+        return path;
+    }
+
+//    private final ArrayList<MergableItem> path;
+//
+//    public MergePath(ArrayList<MergableItem> path) {
+//        this.path = path;
+//
+//        for (MergableItem item : path) {
+//            item.setPath(this);
+//        }
+//    }
+//
+//    public MergableItem next(MergableItem current) {
+//        int index = path.indexOf(current);
+//        MergableItem item;
+//
+//        try {
+//            item = path.get(index + 1);
+//        } catch (IndexOutOfBoundsException ex){
+//            item = null;
+//        }
+//
+//        return item;
+//    }
+//
+//    public MergableItem previous(MergableItem current) {
+//        int index = path.indexOf(current);
+//        MergableItem item;
+//
+//        try {
+//            item = path.get(index - 1);
+//        } catch (IndexOutOfBoundsException ex){
+//            item = null;
+//        }
+//
+//        return item;
+//    }
+//
+//    public boolean isFirst(MergableItem current) {
+//        return path.indexOf(current) == 0;
+//    }
+//
+//    public boolean isLast(MergableItem current) {
+//        return path.indexOf(current) == path.size() - 1;
+//    }
 }

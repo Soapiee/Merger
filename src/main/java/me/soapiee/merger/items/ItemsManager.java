@@ -1,18 +1,21 @@
 package me.soapiee.merger.items;
 
 import lombok.Getter;
-import me.soapiee.merger.items.mergeable.MergableItem;
-import me.soapiee.merger.items.producing.Producer;
 import me.soapiee.merger.items.consume.ConsumableItem;
+import me.soapiee.merger.items.mergeable.MergePath;
+import me.soapiee.merger.items.mergeable.MergeableItem;
+import me.soapiee.merger.items.producing.Producer;
 import me.soapiee.merger.utils.Utils;
 
 import java.util.HashSet;
+import java.util.Set;
 
 public class ItemsManager {
 
     @Getter private final HashSet<Producer> producers = new HashSet<>();
-    private final HashSet<MergableItem> mergableItems = new HashSet<>();
+    private final HashSet<MergeableItem> mergableItems = new HashSet<>();
     private final HashSet<ConsumableItem> consumableItems = new HashSet<>();
+    private final Set<MergePath> mergePaths = new HashSet<>();
     @Getter private Producer starterProducer;
 
     public ItemsManager() {
@@ -33,7 +36,7 @@ public class ItemsManager {
     }
 
     public boolean isMergableItem(String rawIdentifier) {
-        for (MergableItem item : mergableItems) {
+        for (MergeableItem item : mergableItems) {
             if (item.getIdentifier().equalsIgnoreCase(rawIdentifier)) {
                 return true;
             }
@@ -42,8 +45,8 @@ public class ItemsManager {
         return false;
     }
 
-    public MergableItem getMergableItem(String identifier) {
-        for (MergableItem item : mergableItems) {
+    public MergeableItem getMergableItem(String identifier) {
+        for (MergeableItem item : mergableItems) {
             if (item.getIdentifier().equalsIgnoreCase(identifier)) {
                 return item;
             }
@@ -86,7 +89,7 @@ public class ItemsManager {
         producers.add(producer);
     }
 
-    public void registerMergableItem(MergableItem mergabletem) {
+    public void registerMergableItem(MergeableItem mergabletem) {
         mergableItems.add(mergabletem);
 
     }
@@ -95,8 +98,19 @@ public class ItemsManager {
         consumableItems.add(consumableItem);
     }
 
+    public void registerMergePath(MergePath mergePath) {
+        mergePaths.add(mergePath);
+    }
+
     public void setStarterProducer(String string) {
         Producer producer = getProducer(string);
+
+        //TODO: Throw error
+        if (producers.isEmpty()) {
+            Utils.consoleMsg("&cNo producers have been created");
+            return;
+        }
+
         if (producer == null) producer = producers.iterator().next();
 
         starterProducer = producer;

@@ -1,7 +1,7 @@
 package me.soapiee.merger.utils;
 
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.items.mergeable.MergableItem;
+import me.soapiee.merger.items.Item;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -114,6 +114,7 @@ public class MessageManager {
 
         if (message.contains("%producer_ID%")) message = message.replace("%producer_ID%", string);
         if (message.contains("%mergepath_ID%")) message = message.replace("%mergepath_ID%", string);
+        if (message.contains("%%file_name%%")) message = message.replace("%%file_name%%", string);
         if (message.contains("%path%")) message = message.replace("%path%", string);
         if (message.contains("%player_name%")) message = message.replace("%player_name%", string);
 
@@ -129,14 +130,14 @@ public class MessageManager {
         return message;
     }
 
-    public String getWithPlaceholder(Message messageEnum, String pathID, ArrayList<MergableItem> mergeItems) {
+    public String getWithPlaceholder(Message messageEnum, String pathID, ArrayList<Item> items) {
         String message = get(messageEnum);
 
         if (message.contains("%mergepath_ID%")) message = message.replace("%mergepath_ID%", pathID);
 
         StringBuilder builder = new StringBuilder();
         int i = 1;
-        for (MergableItem item : mergeItems) {
+        for (Item item : items) {
             builder.append(i).append("=").append(item.getIdentifier()).append(", ");
             i++;
         }

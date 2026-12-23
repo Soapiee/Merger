@@ -3,7 +3,6 @@ package me.soapiee.merger.managers;
 import lombok.Getter;
 import lombok.Setter;
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.items.mergeable.MergePathsManager;
 import me.soapiee.merger.utils.ConfigPath;
 import me.soapiee.merger.utils.FileLoader;
 import org.bukkit.Bukkit;
@@ -16,7 +15,6 @@ import java.util.List;
 public class ConfigManager implements FileLoader {
 
     private final Merger main;
-    private final MergePathsManager mergePathsManager;
     private FileConfiguration config;
 
     @Getter @Setter private boolean databaseEnabled;
@@ -28,13 +26,12 @@ public class ConfigManager implements FileLoader {
 
     public ConfigManager(Merger main) {
         this.main = main;
-        this.mergePathsManager = main.getMergePathsManager();
 
         load(Bukkit.getConsoleSender());
         databaseEnabled = getBoolean(ConfigPath.DATABASE_ENABLED);
     }
 
-    public boolean load(CommandSender sender) {
+    @Override public boolean load(CommandSender sender) {
         config = main.getConfig();
         read(sender);
         return true;
@@ -54,9 +51,10 @@ public class ConfigManager implements FileLoader {
         maxCoins = getInt(ConfigPath.COINSMAX);
         coinsHook = getString(ConfigPath.COINSHOOK);
 
-        for (String rawPathIdentifier : config.getConfigurationSection(ConfigPath.ITEM_PATHS.getPath()).getKeys(false)) {
-            mergePathsManager.addRawPath(rawPathIdentifier, getList(ConfigPath.ITEM_PATHS.getPath() + "." + rawPathIdentifier));
-        }
+        //TODO: remove
+//        for (String rawPathIdentifier : config.getConfigurationSection(ConfigPath.ITEM_PATHS.getPath()).getKeys(false)) {
+//            mergePathsManager.addRawPath(rawPathIdentifier, getList(ConfigPath.ITEM_PATHS.getPath() + "." + rawPathIdentifier));
+//        }
 
         return true;
     }

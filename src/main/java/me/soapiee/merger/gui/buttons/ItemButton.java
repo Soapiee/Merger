@@ -6,7 +6,7 @@ import me.soapiee.merger.Merger;
 import me.soapiee.merger.data.PlayerData;
 import me.soapiee.merger.events.MergeEvent;
 import me.soapiee.merger.items.Item;
-import me.soapiee.merger.items.mergeable.MergableItem;
+import me.soapiee.merger.items.mergeable.MergeableItem;
 import me.soapiee.merger.utils.Keys;
 import me.soapiee.merger.utils.Utils;
 import org.bukkit.Bukkit;
@@ -114,12 +114,17 @@ public class ItemButton implements ButtonsHandler {
         return (handItem.getType() == slotItem.getType() && handItemName.equalsIgnoreCase(slotItemName));
     }
 
-    private MergableItem getNextItem() {
-        if (this.item instanceof MergableItem) return ((MergableItem) this.item).next();
+    //    private MergeableItem getNextItem() {
+//        if (item instanceof MergeableItem) return item.next();
+//        return null;
+//    }
+    private Item getNextItem() {
+        if (item instanceof MergeableItem) return ((MergeableItem) item).next();
+
         return null;
     }
 
-    private void mergeItems(MergableItem nextItem, InventoryClickEvent event, PlayerData playerData, boolean debugMode) {
+    private void mergeItems(Item nextItem, InventoryClickEvent event, PlayerData playerData, boolean debugMode) {
         if (nextItem == null) {
             if (debugMode) Utils.consoleMsg("&aItem is last in the path");
             event.setCancelled(true);

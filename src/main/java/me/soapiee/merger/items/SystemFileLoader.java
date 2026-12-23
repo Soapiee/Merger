@@ -1,16 +1,17 @@
 package me.soapiee.merger.items;
 
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.factories.IconFactory;
-import me.soapiee.merger.factories.ProducerFactory;
-import me.soapiee.merger.items.mergeable.MergableItem;
-import me.soapiee.merger.items.mergeable.MergeItemFactory;
-import me.soapiee.merger.utils.ConfigPath;
-import me.soapiee.merger.utils.CustomLogger;
-import me.soapiee.merger.utils.FileLoader;
-import me.soapiee.merger.utils.MessageManager;
+import me.soapiee.merger.items.consume.ConsumableItem;
+import me.soapiee.merger.items.mergeable.ItemFactory;
+import me.soapiee.merger.items.mergeable.MergePath;
+import me.soapiee.merger.items.mergeable.MergePathFactory;
+import me.soapiee.merger.items.mergeable.MergeableItem;
+import me.soapiee.merger.items.producing.Producer;
+import me.soapiee.merger.managers.ConfigManager;
+import me.soapiee.merger.utils.*;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
@@ -21,13 +22,13 @@ public class SystemFileLoader implements FileLoader {
     private final Merger main;
     private final CustomLogger customLogger;
     private final MessageManager messageManager;
+    private final ConfigManager configManager;
     private final ItemsManager itemsManager;
 
-    private final MergeItemFactory mergeItemFactory;
-    //    private final ConsumableItemFactory consumableItemFactory;
-    private final ProducerFactory producerFactory;
-    private final IconFactory iconFactory;
+    private final ItemFactory itemFactory;
+    private final MergePathFactory mergePathFactory;
 
+    private final String fileName;
     private final File file;
     private final YamlConfiguration config;
 
@@ -36,12 +37,14 @@ public class SystemFileLoader implements FileLoader {
         this.main = main;
         customLogger = main.getCustomLogger();
         messageManager = main.getMessageManager();
+        configManager = main.getConfigManager();
         itemsManager = main.getItemsManager();
-        mergeItemFactory = main.getMergeItemFactory();
-        producerFactory = main.getProducerFactory();
-        iconFactory = main.getIconFactory();
 
-        file = new File(main.getDataFolder(), fileName + ".yml");
+        itemFactory = main.getItemFactory();
+        mergePathFactory = main.getMergePathFactory();
+
+        this.fileName = fileName;
+        file = new File(main.getDataFolder(), "systems/" + fileName);
         config = new YamlConfiguration();
 
         load(Bukkit.getConsoleSender());
@@ -49,24 +52,45 @@ public class SystemFileLoader implements FileLoader {
 
     @Override
     public boolean load(CommandSender sender) {
-        return true;
+        if (!file.exists()) main.saveResource("systems" + File.separator + fileName, false);
+
+        try {
+            config.load(file);
+        } catch (Exception ex) {
+            if (sender != null) {
+                //TOOD:
+//                customLogger.logToPlayer(sender, ex, get(Message.RELOADERROR));
+                ex.printStackTrace();
+            }
+        }
+
+        return read(sender);
     }
 
     @Override
     public boolean read(CommandSender sender) {
 
         //Setup Mergeable Items
-        ArrayList<MergableItem> mergerItems = new ArrayList<>();
-        //TODO: Add to own method, unsure if I need an arraylist for these
-        for (String itemID : config.getConfigurationSection(ConfigPath.MERGE_ITEMS_LIST.getPath()).getKeys(false)) {
-            MergableItem mergableItem = mergeItemFactory.createItem(itemID, config, sender);
-            itemsManager.registerMergableItem(mergableItem);
-            mergerItems.add(mergableItem);
-        }
+        ArrayList<MergeableItem> mergerItems = getMergeItems(sender);
+
+        //Setup Consumable Items
+        ArrayList<ConsumableItem> consumableItems = getConsumableItems(sender);
 
         //Setup Merge Paths
-        //Setup Consumable Items
+        ArrayList<MergePath> mergePaths = getMergePaths(sender, mergerItems, consumableItems);
+        if (mergePaths.isEmpty()) {
+            //TODO: Throw error
+
+            return false;
+        }
+
         //Setup Producer
+        Producer producer = getProducer(sender, mergerItems, consumableItems);
+        if (producer == null) {
+            //TODO: Throw error
+
+            return false;
+        }
 
         return true;
     }
@@ -76,5 +100,82 @@ public class SystemFileLoader implements FileLoader {
 
     }
 
-//    public MergePath getMergePaths(CommandSender sender) {}
+    private ArrayList<MergeableItem> getMergeItems(CommandSender sender) {
+        ArrayList<MergeableItem> mergerItems = new ArrayList<>();
+
+        ConfigurationSection section = config.getConfigurationSection(ConfigPath.MERGE_ITEMS_LIST.getPath());
+        if (section == null || section.getKeys(false).isEmpty()) return mergerItems;
+
+        for (String itemID : section.getKeys(false)) {
+            MergeableItem mergableItem = itemFactory.createMergeableItem(itemID, config, sender);
+
+            itemsManager.registerMergableItem(mergableItem);
+            mergerItems.add(mergableItem);
+
+            //TODO
+            Utils.consoleMsg("&3Merge item created: " + mergableItem.getIdentifier());
+        }
+
+        return mergerItems;
+    }
+
+    private ArrayList<ConsumableItem> getConsumableItems(CommandSender sender) {
+        ArrayList<ConsumableItem> consumableItems = new ArrayList<>();
+
+        ConfigurationSection section = config.getConfigurationSection(ConfigPath.CONSUMABLE_ITEMS_LIST.getPath());
+        if (section == null || section.getKeys(false).isEmpty()) return consumableItems;
+
+        for (String itemID : section.getKeys(false)) {
+            ConsumableItem consumableItem = itemFactory.createConsumableItem(itemID, config, sender);
+
+            itemsManager.registerConsumableItem(consumableItem);
+            consumableItems.add(consumableItem);
+
+            //TODO
+            Utils.consoleMsg("&3Consume item created: " + consumableItem.getIdentifier());
+        }
+
+        return consumableItems;
+    }
+
+    private ArrayList<MergePath> getMergePaths(CommandSender sender, ArrayList<MergeableItem> mergerItems, ArrayList<ConsumableItem> consumableItems) {
+        ArrayList<MergePath> mergePaths = new ArrayList<>();
+
+        ConfigurationSection section = config.getConfigurationSection(ConfigPath.MERGE_PATHS_LIST.getPath());
+        if (section == null || section.getKeys(false).isEmpty()) return mergePaths;
+
+        for (String id : section.getKeys(false)) {
+            MergePath path = mergePathFactory.createMergePath(id, config, sender, mergerItems, consumableItems);
+
+            if (path == null) continue;
+
+            if (configManager.isDebugMode()) {
+                customLogger.logToPlayer(sender, null, messageManager.getWithPlaceholder(Message.MERGEPATHCREATED, id, path.getAllItems()));
+            }
+
+            itemsManager.registerMergePath(path);
+            mergePaths.add(path);
+
+            //TODO
+            Utils.consoleMsg("&3Pathway created: " + id);
+        }
+
+        return mergePaths;
+    }
+
+    private Producer getProducer(CommandSender sender, ArrayList<MergeableItem> mergerItems, ArrayList<ConsumableItem> consumableItems) {
+        ArrayList<Item> allItems = new ArrayList<>();
+        allItems.addAll(consumableItems);
+        allItems.addAll(mergerItems);
+
+        Producer producer = itemFactory.createProducerItem(fileName, config, sender, allItems);
+
+        if (producer != null) {
+            itemsManager.registerProducer(producer);
+            //TODO
+            Utils.consoleMsg("&3Prodcuer created: " + producer.getIdentifier());
+        }
+
+        return producer;
+    }
 }

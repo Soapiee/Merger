@@ -6,7 +6,7 @@ import me.soapiee.merger.events.MergeEvent;
 import me.soapiee.merger.gui.buttons.ItemButton;
 import me.soapiee.merger.gui.core.GUIManager;
 import me.soapiee.merger.gui.pages.game.GamePage;
-import me.soapiee.merger.items.mergeable.MergableItem;
+import me.soapiee.merger.items.Item;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -41,7 +41,7 @@ public class GUIListener implements Listener {
     @EventHandler
     public void onMerge(MergeEvent event) {
         PlayerData playerData = event.getPlayerData();
-        MergableItem nextItem = event.getNextItem();
+        Item nextItem = event.getNextItem();
 
         playerData.getGameInventory().removeItemButton(event.getHandItem());
         playerData.getGameInventory().removeItemButton(event.getSlotItem());

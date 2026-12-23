@@ -5,9 +5,9 @@ import lombok.Setter;
 import me.soapiee.merger.Merger;
 import me.soapiee.merger.data.PlayerData;
 import me.soapiee.merger.gui.pages.game.GamePage;
-import me.soapiee.merger.items.producing.ProducerOverheatTask;
-import me.soapiee.merger.items.mergeable.MergableItem;
+import me.soapiee.merger.items.Item;
 import me.soapiee.merger.items.producing.Producer;
+import me.soapiee.merger.items.producing.ProducerOverheatTask;
 import me.soapiee.merger.utils.Keys;
 import me.soapiee.merger.utils.Utils;
 import org.bukkit.Material;
@@ -48,7 +48,7 @@ public class ProducerButton implements ButtonsHandler {
         lore = producer.getIcon().getLore();
         maxUses = (int) data.get("maxUses");
         overHeatCount = (int) data.get("overHeatCount");
-        overHeatDelay = producer.getOverHeatDelay();
+        overHeatDelay = producer.getOverHeatCooldown();
         overHeatExpiry = (LocalDateTime) data.get("overHeatExpiry");
         overHeating = isOverHeating(main);
         lastClicked = null;
@@ -125,7 +125,7 @@ public class ProducerButton implements ButtonsHandler {
     }
 
     private void produceItem(Merger main, PlayerData playerData, int emptySlot, boolean debugMode) {
-        MergableItem producedItem = producer.produce();
+        Item producedItem = producer.produce();
         playerData.getGameInventory().addItemButton(new ItemButton(producedItem, emptySlot));
 
         registerUsage(main, playerData, debugMode);

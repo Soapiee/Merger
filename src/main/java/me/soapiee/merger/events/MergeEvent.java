@@ -2,7 +2,7 @@ package me.soapiee.merger.events;
 
 import lombok.Getter;
 import me.soapiee.merger.data.PlayerData;
-import me.soapiee.merger.items.mergeable.MergableItem;
+import me.soapiee.merger.items.Item;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
@@ -15,11 +15,11 @@ public class MergeEvent extends Event implements Cancellable {
 
     @Getter private final String handItem;
     @Getter private final String slotItem;
-    @Getter private final MergableItem nextItem;
+    @Getter private final Item nextItem;
     @Getter private final PlayerData playerData;
     @Getter private final int slot;
 
-    public MergeEvent(String handItem, String slotItem, PlayerData playerData, int slot, @NotNull MergableItem nextItem) {
+    public MergeEvent(String handItem, String slotItem, PlayerData playerData, int slot, @NotNull Item nextItem) {
         this.handItem = handItem;
         this.slotItem = slotItem;
         this.nextItem = nextItem;

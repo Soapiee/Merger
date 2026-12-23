@@ -1,4 +1,4 @@
-Producer:
+producer:
   name: paint_brush
   settings:
     overheat_count: 50 # uses
@@ -24,12 +24,12 @@ Producer:
     lore:
       - "&aClick to unlock for"
       - "&a%cost% coins"
-Item_pathways:
+item_pathways:
   '1':
     - red_dye
     - red_wool
     - red_apple
-Merge_items:
+merge_items:
   red_dye:
     type: block
     value: red_dye
@@ -44,7 +44,7 @@ Merge_items:
     glowing: false
     lore:
       - ""
-Standard_Items: # These are items that do not merge, but can do other actions
+consumable_items: # These are items that do not merge, but can do other actions
   red_apple:
     type: block
     value: apple

@@ -1,5 +1,5 @@
 #                    --->    GENERAL MESSAGES    <---
-prefix: "&5&l[BM]&r" # Replace to "" if you want no prefix
+prefix: "&5&l[Merger]&r" # Replace to "" if you want no prefix
 must_be_player: "&cYou must be a player to use this command"
 no_permission: "&cYou do not have permission to use this command"
 player_not_found: "&cPlayer not found."
