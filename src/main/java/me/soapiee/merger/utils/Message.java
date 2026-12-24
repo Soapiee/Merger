@@ -38,6 +38,8 @@ public enum Message {
     INVALIDMATERIAL("invalid_material", "&cInvalid material for %path%"),
     INVALIDPAGE("invalid_gui_page", "&cInvalid gui page for %path%"),
     INVALIDCLICKACTION("invalid_click_action", "&cInvalid click action for %path%"),
+    STARTERPRODUCER("starter_producer_success", "&aStarter producer set to %producer_ID%"),
+    NULLPRODUCERS("null_producer", "&cNo producers have been created. Please create/edit the files in the \"Merger/systems\" folder"),
     INVALIDPRODUCERNAME("invalid_producer_name", "&cThe producer in the file %file_name% has an invalid name"),
     INVALIDPRODUCERITEMS("invalid_producer_list", "&cThe producer %producer_ID% has no items to produce"),
     INVALIDPRODUCERITEM("invalid_producer_item", "&cThe %producer_ID% producer has an invalid item (%item_ID%)"),
@@ -47,6 +49,7 @@ public enum Message {
     INVALIDPRODUCERUPGRADE_COST("invalid_producer_maxuses", "&cThe %producer_ID% producer has an invalid upgrade cost value"),
     INVALIDPRODUCERPROBABILITY("invalid_producer_probability", "&cThe %producer_ID% producer has an invalid probability on one of its producer items"),
     MERGEPATHCREATED("successfully_created_mergepath", "&aA Merge Path was successfully created &6(%mergepath_ID%) &2- &6%path_items%"),
+    INVALIDMERGEPATH("invalid_mergepath", "&cNo item pathways were created for the file \"%file_name%\""),
 
     //                    --->    PLAYER MESSAGES    <---
     PLAYERHELP("player_help", "#01d54a--------- Merger Help ---------"

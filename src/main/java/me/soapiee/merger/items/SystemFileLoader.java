@@ -79,20 +79,14 @@ public class SystemFileLoader implements FileLoader {
         //Setup Merge Paths
         ArrayList<MergePath> mergePaths = getMergePaths(sender, mergerItems, consumableItems);
         if (mergePaths.isEmpty()) {
-            //TODO: Throw error
-
+            customLogger.logToPlayer(sender, null, messageManager.getWithPlaceholder(Message.INVALIDMERGEPATH, fileName));
             return false;
         }
 
         //Setup Producer
         Producer producer = getProducer(sender, mergerItems, consumableItems);
-        if (producer == null) {
-            //TODO: Throw error
 
-            return false;
-        }
-
-        return true;
+        return producer != null;
     }
 
     @Override
@@ -112,8 +106,7 @@ public class SystemFileLoader implements FileLoader {
             itemsManager.registerMergableItem(mergableItem);
             mergerItems.add(mergableItem);
 
-            //TODO
-            Utils.consoleMsg("&3Merge item created: " + mergableItem.getIdentifier());
+//            Utils.consoleMsg("&3Merge item created: " + mergableItem.getIdentifier());
         }
 
         return mergerItems;
@@ -131,8 +124,7 @@ public class SystemFileLoader implements FileLoader {
             itemsManager.registerConsumableItem(consumableItem);
             consumableItems.add(consumableItem);
 
-            //TODO
-            Utils.consoleMsg("&3Consume item created: " + consumableItem.getIdentifier());
+//            Utils.consoleMsg("&3Consume item created: " + consumableItem.getIdentifier());
         }
 
         return consumableItems;
@@ -156,8 +148,7 @@ public class SystemFileLoader implements FileLoader {
             itemsManager.registerMergePath(path);
             mergePaths.add(path);
 
-            //TODO
-            Utils.consoleMsg("&3Pathway created: " + id);
+//            Utils.consoleMsg("&3Pathway created: " + id);
         }
 
         return mergePaths;
@@ -170,11 +161,7 @@ public class SystemFileLoader implements FileLoader {
 
         Producer producer = itemFactory.createProducerItem(fileName, config, sender, allItems);
 
-        if (producer != null) {
-            itemsManager.registerProducer(producer);
-            //TODO
-            Utils.consoleMsg("&3Prodcuer created: " + producer.getIdentifier());
-        }
+        if (producer != null) itemsManager.registerProducer(producer);
 
         return producer;
     }

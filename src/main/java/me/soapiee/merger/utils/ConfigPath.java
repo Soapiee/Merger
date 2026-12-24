@@ -22,20 +22,6 @@ public enum ConfigPath {
     DATABASE_USERNAME("database.username", "database.username"),
     DATABASE_PASSWORD("database.password", "database.password"),
 
-    // Producer File,
-//    PRODUCER_LIST("producers", "producers"),
-//    PRODUCER_ICON("producers.{producer}.item", null),
-//    PRODUCER_UPGRADE_ICON("producers.{producer}.upgrade_icon", null),
-//    PRODUCER_OVERHEAT_COUNT("producers.{producer}.settings.overheat_count", "20"),
-//    PRODUCER_OVERHEAT_COOLDOWN("producers.{producer}.settings.overheat_cooldown", "60"),
-//    PRODUCER_MAX("producers.{producer}.settings.max_uses", "-1"),
-//    PRODUCER_UPGRADE_COST("producers.{producer}.settings.upgrade_cost", "100"),
-//    PRODUCER_ITEMS("producers.{producer}.produces", null),
-//
-//    // Items File,
-//    ITEM_LIST("items", "items"),
-//    ITEM_ICON("items.{item}", null),
-
     // Systems File
     PRODUCER("producer", "producer"),
     PRODUCER_NAME("producer.name", null),
@@ -45,7 +31,7 @@ public enum ConfigPath {
     PRODUCER_UPGRADE_COST("producer.settings.upgrade_cost", "100"),
     PRODUCER_ICON("producer.icon", null),
     PRODUCER_UPGRADE_ICON("producer.upgrade_icon", null),
-    PRODUCER_ITEMS("producers.produces", null),
+    PRODUCER_ITEMS("producer.produces", null),
 
     MERGE_PATHS_LIST("item_pathways", "item_pathways"),
     MERGE_PATH("item_pathways.{id}", null),

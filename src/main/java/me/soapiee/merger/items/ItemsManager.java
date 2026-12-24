@@ -1,16 +1,24 @@
 package me.soapiee.merger.items;
 
 import lombok.Getter;
+import me.soapiee.merger.Merger;
 import me.soapiee.merger.items.consume.ConsumableItem;
 import me.soapiee.merger.items.mergeable.MergePath;
 import me.soapiee.merger.items.mergeable.MergeableItem;
 import me.soapiee.merger.items.producing.Producer;
-import me.soapiee.merger.utils.Utils;
+import me.soapiee.merger.utils.CustomLogger;
+import me.soapiee.merger.utils.Message;
+import me.soapiee.merger.utils.MessageManager;
+import org.bukkit.Bukkit;
 
 import java.util.HashSet;
 import java.util.Set;
 
 public class ItemsManager {
+
+    private final CustomLogger logger;
+    private final MessageManager messageManager;
+    private final boolean debugMode;
 
     @Getter private final HashSet<Producer> producers = new HashSet<>();
     private final HashSet<MergeableItem> mergableItems = new HashSet<>();
@@ -18,7 +26,10 @@ public class ItemsManager {
     private final Set<MergePath> mergePaths = new HashSet<>();
     @Getter private Producer starterProducer;
 
-    public ItemsManager() {
+    public ItemsManager(Merger main) {
+        logger = main.getCustomLogger();
+        messageManager = main.getMessageManager();
+        debugMode = main.getConfigManager().isDebugMode();
     }
 
     public int getProducerCount() {
@@ -105,9 +116,8 @@ public class ItemsManager {
     public void setStarterProducer(String string) {
         Producer producer = getProducer(string);
 
-        //TODO: Throw error
         if (producers.isEmpty()) {
-            Utils.consoleMsg("&cNo producers have been created");
+            logger.logToPlayer(Bukkit.getConsoleSender(), null, messageManager.get(Message.NULLPRODUCERS));
             return;
         }
 
@@ -115,8 +125,7 @@ public class ItemsManager {
 
         starterProducer = producer;
 
-        //TODO: Remove msg
-        Utils.consoleMsg("&cStarter producer set to " + starterProducer.getIdentifier());
+        if (debugMode) logger.logToPlayer(Bukkit.getConsoleSender(), null, messageManager.getWithPlaceholder(Message.STARTERPRODUCER, starterProducer.getIdentifier()));
     }
 
 }

@@ -148,13 +148,13 @@ public interface PlayerStorageHandler {
         ItemsManager itemsManager = main.getItemsManager();
 
         rawItems.forEach(string -> {
-            if (itemsManager.isProducer(string)) {
+            if (itemsManager.isProducer(string.split(";")[1])) {
                 ProducerButton button = createProducerButton(main, string);
                 if (button != null) gameInventory.addProducerButton(button);
                 return;
             }
 
-            if (itemsManager.isMergableItem(string)) {
+            if (itemsManager.isMergableItem(string.split(";")[1])) {
                 ItemButton button = createButton(main, string);
                 if (button != null) gameInventory.addItemButton(button);
                 return;
@@ -167,13 +167,19 @@ public interface PlayerStorageHandler {
         ItemsManager itemsManager = main.getItemsManager();
 
         rawItems.forEach(string -> {
-            if (itemsManager.isProducer(string)) {
+            if (itemsManager.isProducer(string.split(";")[1])) {
                 ProducerButton button = createProducerButton(main, string);
                 if (button != null) storageInventory.addProducerButton(button);
                 return;
             }
 
-            if (itemsManager.isMergableItem(string)) {
+            if (itemsManager.isMergableItem(string.split(";")[1])) {
+                ItemButton button = createButton(main, string);
+                if (button != null) storageInventory.addItemButton(button);
+                return;
+            }
+
+            if (itemsManager.isConsumableItem(string.split(";")[1])) {
                 ItemButton button = createButton(main, string);
                 if (button != null) storageInventory.addItemButton(button);
                 return;

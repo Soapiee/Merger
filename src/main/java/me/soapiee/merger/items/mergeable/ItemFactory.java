@@ -39,14 +39,8 @@ public class ItemFactory {
         String id = validateID(fileName, config, sender);
         if (id == null) return null;
 
-        //TODO:
-        Utils.consoleMsg("&cCreating a producer for " + id + ".");
-
         ProbabilityCollection<Item> producerItems = createItemsList(id, config, sender, createdItems);
         if (producerItems.isEmpty()) return null;
-
-        //TODO:
-        Utils.consoleMsg("&cProducer with " + id + " has producer items");
 
         Icon icon = iconFactory.createIcon(config, ConfigPath.PRODUCER_ICON.getPath(), sender);
         Icon upgradeIcon = iconFactory.createIcon(config, ConfigPath.PRODUCER_UPGRADE_ICON.getPath(), sender);
@@ -68,6 +62,11 @@ public class ItemFactory {
         List<String> rawProducerItems = getProducerItems(config, ConfigPath.PRODUCER_ITEMS.getPath());
         ProbabilityCollection<Item> list = new ProbabilityCollection<>();
 
+//        if (rawProducerItems.isEmpty()) {
+//            customLogger.logToPlayer(sender, null, messageManager.getWithPlaceholder(Message.INVALIDPRODUCERITEM, producerID));
+//            return list;
+//        }
+
         for (String rawString : rawProducerItems) {
             String[] split = rawString.split(";");
 
@@ -86,8 +85,6 @@ public class ItemFactory {
             }
 
             int probability = getProbability(split[1], producerID, sender);
-            //TODO:
-            Utils.consoleMsg("&3Probability: " + probability);
             if (probability < 0) continue;
 
             list.add(producerItem, probability);

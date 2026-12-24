@@ -56,7 +56,10 @@ public class GamePage extends SinglePageHandler implements ClickActionHandler {
     @Override
     public void setButtons() {
         playerData.getGameInventory().getItemButtons().forEach((identifier, button) -> addButton(button));
-        playerData.getGameInventory().getProducerButtons().forEach((identifier, button) -> addButton(button));
+        playerData.getGameInventory().getProducerButtons().forEach((identifier, button) -> {
+            button.updateLore();
+            addButton(button);
+        });
         pageSettings.getIcons().forEach(icon -> addButton(createButton(icon)));
     }
 

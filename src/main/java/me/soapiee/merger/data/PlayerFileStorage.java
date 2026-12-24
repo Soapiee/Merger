@@ -63,7 +63,6 @@ public class PlayerFileStorage implements PlayerStorageHandler {
         synchronized (fileLock) {
             int energy = contents.getInt(ENERGYPATH.getPath(), (int) ENERGYPATH.getDefaultValue());
             double coins = contents.getDouble(COINSPATH.getPath(), (double) COINSPATH.getDefaultValue());
-//            List<String> itemButtons = contents.getStringList(ITEMS.getPath());
             List<String> gameButtons = contents.getStringList(GAMEINVPATH.getPath());
             List<String> storageButtons = contents.getStringList(STORAGEINVPATH.getPath());
             List<String> unlockedProducers = contents.getStringList(PRODUCERSPATH.getPath());
@@ -86,10 +85,10 @@ public class PlayerFileStorage implements PlayerStorageHandler {
 
                 localCopy.set(ENERGYPATH.getPath(), (int) ENERGYPATH.getDefaultValue());
                 localCopy.set(COINSPATH.getPath(), (double) COINSPATH.getDefaultValue());
-//                localCopy.set(ITEMSPATH.getPath(), new ArrayList<>());
                 localCopy.set(GAMEINVPATH.getPath(), new ArrayList<>());
                 localCopy.set(STORAGEINVPATH.getPath(), new ArrayList<>());
                 localCopy.set(PRODUCERSPATH.getPath(), new ArrayList<>());
+                localCopy.set(ORDERSPATH.getPath(), new ArrayList<>());
 
                 localCopy.save(file);
             } catch (IOException error) {
@@ -189,13 +188,13 @@ public class PlayerFileStorage implements PlayerStorageHandler {
     private void saveSync() {
         YamlConfiguration localCopy = YamlConfiguration.loadConfiguration(file);
         GameInventory gameInventory = playerData.getGameInventory();
+        StorageInventory storageInventory = playerData.getStorageInventory();
 
         synchronized (fileLock) {
             localCopy.set(ENERGYPATH.getPath(), playerData.getEnergy());
             localCopy.set(COINSPATH.getPath(), playerData.getCoins());
-//            localCopy.set(ITEMSPATH.getPath(), gameInventory.getItemButtonsAsList());
             localCopy.set(GAMEINVPATH.getPath(), gameInventory.getButtonsAsList());
-            localCopy.set(STORAGEINVPATH.getPath(), gameInventory.getButtonsAsList());
+            localCopy.set(STORAGEINVPATH.getPath(), storageInventory.getButtonsAsList());
             localCopy.set(PRODUCERSPATH.getPath(), playerData.getUnlockedProducers().stream().toList());
             localCopy.set(ORDERSPATH.getPath(), new ArrayList<>());
         }
@@ -224,7 +223,6 @@ public class PlayerFileStorage implements PlayerStorageHandler {
             synchronized (fileLock) {
                 contents.set(ENERGYPATH.getPath(), loadedData.getEnergy());
                 contents.set(COINSPATH.getPath(), loadedData.getCoins());
-//                contents.set(ITEMSPATH.getPath(), loadedData.getItemButtons());
                 contents.set(GAMEINVPATH.getPath(), loadedData.getGameItems());
                 contents.set(STORAGEINVPATH.getPath(), loadedData.getStorageItems());
                 contents.set(PRODUCERSPATH.getPath(), loadedData.getUnlockedProducers());

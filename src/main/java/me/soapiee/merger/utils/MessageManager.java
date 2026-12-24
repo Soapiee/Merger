@@ -114,7 +114,7 @@ public class MessageManager {
 
         if (message.contains("%producer_ID%")) message = message.replace("%producer_ID%", string);
         if (message.contains("%mergepath_ID%")) message = message.replace("%mergepath_ID%", string);
-        if (message.contains("%%file_name%%")) message = message.replace("%%file_name%%", string);
+        if (message.contains("%file_name%")) message = message.replace("%file_name%", string);
         if (message.contains("%path%")) message = message.replace("%path%", string);
         if (message.contains("%player_name%")) message = message.replace("%player_name%", string);
 

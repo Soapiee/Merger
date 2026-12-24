@@ -36,7 +36,7 @@ public class ProducerButton implements ButtonsHandler {
 
     @Getter private int maxUses;
     @Getter private int overHeatCount;
-    private final int overHeatDelay;
+    private final int overHeatCooldown;
     @Getter private LocalDateTime overHeatExpiry;
     private boolean overHeating;
     private LocalDateTime lastClicked;
@@ -48,7 +48,7 @@ public class ProducerButton implements ButtonsHandler {
         lore = producer.getIcon().getLore();
         maxUses = (int) data.get("maxUses");
         overHeatCount = (int) data.get("overHeatCount");
-        overHeatDelay = producer.getOverHeatCooldown();
+        overHeatCooldown = producer.getOverHeatCooldown();
         overHeatExpiry = (LocalDateTime) data.get("overHeatExpiry");
         overHeating = isOverHeating(main);
         lastClicked = null;
@@ -114,7 +114,12 @@ public class ProducerButton implements ButtonsHandler {
         if (debugMode) Utils.consoleMsg("&6Producer trying to produce");
         event.setCancelled(true);
 
-        if (overHeating) return;
+        if (overHeating) {
+            //TODO: Update lore
+            updateLore();
+            refreshPage(main, playerData);
+            return;
+        }
 //        if (debugMode) Utils.consoleMsg("&6Producer is not overheating");
         if (onCooldown(debugMode)) return;
 
@@ -129,6 +134,10 @@ public class ProducerButton implements ButtonsHandler {
         playerData.getGameInventory().addItemButton(new ItemButton(producedItem, emptySlot));
 
         registerUsage(main, playerData, debugMode);
+        refreshPage(main, playerData);
+    }
+
+    private void refreshPage(Merger main, PlayerData playerData){
         main.getGuiManager().openGUI(new GamePage(main, playerData), playerData.getPlayer().getPlayer());
     }
 
@@ -219,7 +228,7 @@ public class ProducerButton implements ButtonsHandler {
 
     private boolean isOverHeating(Merger main) {
         if (overHeatExpiry != null) {
-            overheatTask = new ProducerOverheatTask(main, this, getSecsRemaining(overHeatExpiry) * 20L);
+            overheatTask = new ProducerOverheatTask(main, this, getSecsRemaining(overHeatExpiry));
             return true;
         } else return false;
     }
@@ -254,9 +263,9 @@ public class ProducerButton implements ButtonsHandler {
         if (overHeatCount == 0) {
             if (debugMode) Utils.consoleMsg("&6Producer has overheated");
             overHeating = true;
-            overHeatExpiry = LocalDateTime.now().plusSeconds(overHeatDelay);
+            overHeatExpiry = LocalDateTime.now().plusSeconds(overHeatCooldown);
 
-            overheatTask = new ProducerOverheatTask(main, this, overHeatDelay * 20L);
+            overheatTask = new ProducerOverheatTask(main, this, overHeatCooldown);
         }
 
         updateLore();
@@ -268,7 +277,7 @@ public class ProducerButton implements ButtonsHandler {
         overHeatCount = producer.getOverHeatCount();
     }
 
-    private void updateLore() {
+    public void updateLore() {
         ItemMeta meta = icon.getItemMeta();
         meta.setLore(getLore());
         icon.setItemMeta(meta);
@@ -280,7 +289,7 @@ public class ProducerButton implements ButtonsHandler {
         for (String line : lore) {
             String string = line;
             if (string.contains("%max_uses%")) string = string.replace("%max_uses%", getMaxUsesString());
-            if (string.contains("%overheat%")) string = string.replace("%overheat%", String.valueOf(overHeatCount));
+            if (string.contains("%overheat%")) string = string.replace("%overheat%", getOverHeatStatus());
 
             updatedLore.add(Utils.addColour(string));
         }
@@ -288,7 +297,13 @@ public class ProducerButton implements ButtonsHandler {
         return updatedLore;
     }
 
+    //TODO: Make message enum
     private String getMaxUsesString(){
-        return (maxUses == -1) ? "unlimited" : String.valueOf(maxUses);
+        return (maxUses == -1) ? "Unlimited" : String.valueOf(maxUses);
+    }
+
+    //TODO: Make message enum
+    private String getOverHeatStatus(){
+        return (overHeating) ? "Overheating (" + overheatTask.getTimeRemaining() + ")" : String.valueOf(overHeatCount);
     }
 }
