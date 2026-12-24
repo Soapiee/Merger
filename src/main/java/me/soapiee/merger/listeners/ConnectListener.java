@@ -1,12 +1,12 @@
 package me.soapiee.merger.listeners;
 
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.data.BukkitExecutor;
+import me.soapiee.merger.utils.BukkitExecutor;
 import me.soapiee.merger.data.PlayerData;
 import me.soapiee.merger.data.PlayerDataManager;
-import me.soapiee.merger.items.producing.Producer;
+import me.soapiee.merger.functionality.items.producing.Producer;
 import me.soapiee.merger.utils.CustomLogger;
-import me.soapiee.merger.utils.MessageManager;
+import me.soapiee.merger.utils.language.MessageManager;
 import me.soapiee.merger.utils.PlayerCache;
 import me.soapiee.merger.utils.Utils;
 import org.bukkit.Bukkit;

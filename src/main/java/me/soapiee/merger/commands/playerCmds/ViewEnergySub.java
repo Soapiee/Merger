@@ -2,7 +2,7 @@ package me.soapiee.merger.commands.playerCmds;
 
 import lombok.Getter;
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.data.BukkitExecutor;
+import me.soapiee.merger.utils.BukkitExecutor;
 import me.soapiee.merger.data.PlayerData;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;

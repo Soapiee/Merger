@@ -2,11 +2,11 @@ package me.soapiee.merger.listeners;
 
 import me.soapiee.merger.Merger;
 import me.soapiee.merger.data.PlayerData;
-import me.soapiee.merger.events.MergeEvent;
-import me.soapiee.merger.gui.buttons.ItemButton;
-import me.soapiee.merger.gui.core.GUIManager;
-import me.soapiee.merger.gui.pages.game.GamePage;
-import me.soapiee.merger.items.Item;
+import me.soapiee.merger.functionality.events.MergeEvent;
+import me.soapiee.merger.functionality.gui.buttons.ItemButton;
+import me.soapiee.merger.functionality.gui.core.GUIManager;
+import me.soapiee.merger.functionality.gui.pages.game.GamePage;
+import me.soapiee.merger.functionality.items.Item;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;

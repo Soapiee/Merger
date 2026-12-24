@@ -2,9 +2,9 @@ package me.soapiee.merger.commands.adminCmds;
 
 import lombok.Getter;
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.data.BukkitExecutor;
+import me.soapiee.merger.utils.BukkitExecutor;
 import me.soapiee.merger.data.PlayerData;
-import me.soapiee.merger.enums.EnergyChangeResult;
+import me.soapiee.merger.functionality.energy.EnergyChangeResult;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 

@@ -2,7 +2,7 @@ package me.soapiee.merger.commands.adminCmds;
 
 import lombok.Getter;
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.utils.Message;
+import me.soapiee.merger.utils.language.Message;
 import me.soapiee.merger.utils.Utils;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;

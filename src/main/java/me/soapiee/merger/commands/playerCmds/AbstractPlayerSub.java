@@ -2,11 +2,11 @@ package me.soapiee.merger.commands.playerCmds;
 
 import me.soapiee.merger.Merger;
 import me.soapiee.merger.commands.SubCmd;
-import me.soapiee.merger.managers.ConfigManager;
-import me.soapiee.merger.utils.MessageManager;
+import me.soapiee.merger.utils.files.ConfigManager;
+import me.soapiee.merger.utils.language.MessageManager;
 import me.soapiee.merger.data.PlayerDataManager;
 import me.soapiee.merger.utils.CustomLogger;
-import me.soapiee.merger.utils.Message;
+import me.soapiee.merger.utils.language.Message;
 import me.soapiee.merger.utils.Utils;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;

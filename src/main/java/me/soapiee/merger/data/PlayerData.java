@@ -3,11 +3,14 @@ package me.soapiee.merger.data;
 import lombok.Getter;
 import lombok.Setter;
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.enums.EnergyChangeResult;
-import me.soapiee.merger.gui.buttons.ProducerButton;
-import me.soapiee.merger.items.ItemsManager;
-import me.soapiee.merger.items.producing.Producer;
-import me.soapiee.merger.managers.ConfigManager;
+import me.soapiee.merger.data.storage.*;
+import me.soapiee.merger.data.storage.database.PlayerDatabaseStorage;
+import me.soapiee.merger.data.storage.file.PlayerFileStorage;
+import me.soapiee.merger.functionality.energy.EnergyChangeResult;
+import me.soapiee.merger.functionality.gui.buttons.ProducerButton;
+import me.soapiee.merger.functionality.items.ItemsManager;
+import me.soapiee.merger.functionality.items.producing.Producer;
+import me.soapiee.merger.utils.files.ConfigManager;
 import me.soapiee.merger.utils.Utils;
 import org.bukkit.OfflinePlayer;
 import org.jetbrains.annotations.NotNull;
@@ -26,8 +29,6 @@ public class PlayerData {
     @Setter @Getter private double coins;
     @Getter private final GameInventory gameInventory;
     @Getter private final StorageInventory storageInventory;
-    //    @Getter private final Map<String, ItemButton> itemButtons = new ConcurrentHashMap<>();
-//    @Getter private final Map<String, ProducerButton> producerButtons = new ConcurrentHashMap<>();
     @Getter private final Set<String> unlockedProducers = new HashSet<>();
     //    private final HashSet<Order> orders;
 

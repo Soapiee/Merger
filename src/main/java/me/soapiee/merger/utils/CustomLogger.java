@@ -1,6 +1,8 @@
 package me.soapiee.merger.utils;
 
 import me.soapiee.merger.Merger;
+import me.soapiee.merger.utils.language.Message;
+import me.soapiee.merger.utils.language.MessageManager;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;

@@ -2,7 +2,10 @@ package me.soapiee.merger.utils;
 
 import lombok.Getter;
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.managers.ConfigManager;
+import me.soapiee.merger.utils.files.ConfigPath;
+import me.soapiee.merger.utils.language.Message;
+import me.soapiee.merger.utils.language.MessageManager;
+import me.soapiee.merger.utils.files.ConfigManager;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 

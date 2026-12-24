@@ -2,7 +2,7 @@ package me.soapiee.merger.commands.playerCmds;
 
 import lombok.Getter;
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.utils.Message;
+import me.soapiee.merger.utils.language.Message;
 import org.bukkit.command.CommandSender;
 
 import java.util.ArrayList;

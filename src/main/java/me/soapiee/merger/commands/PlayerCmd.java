@@ -2,8 +2,8 @@ package me.soapiee.merger.commands;
 
 import me.soapiee.merger.Merger;
 import me.soapiee.merger.commands.playerCmds.GUISub;
-import me.soapiee.merger.utils.MessageManager;
-import me.soapiee.merger.utils.Message;
+import me.soapiee.merger.utils.language.MessageManager;
+import me.soapiee.merger.utils.language.Message;
 import me.soapiee.merger.utils.PlayerCache;
 import me.soapiee.merger.utils.Utils;
 import org.bukkit.command.Command;

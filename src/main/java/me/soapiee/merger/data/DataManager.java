@@ -3,10 +3,11 @@ package me.soapiee.merger.data;
 import com.zaxxer.hikari.pool.HikariPool;
 import lombok.Getter;
 import me.soapiee.merger.Merger;
-import me.soapiee.merger.managers.ConfigManager;
-import me.soapiee.merger.utils.MessageManager;
+import me.soapiee.merger.data.storage.database.HikariCPConnection;
+import me.soapiee.merger.utils.files.ConfigManager;
+import me.soapiee.merger.utils.language.MessageManager;
 import me.soapiee.merger.utils.CustomLogger;
-import me.soapiee.merger.utils.Message;
+import me.soapiee.merger.utils.language.Message;
 import me.soapiee.merger.utils.Utils;
 import org.bukkit.configuration.file.FileConfiguration;
 
